@@ -7,14 +7,14 @@
 # (moby/buildkit:v0.33.1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea):
 #   buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=. \
 #     --opt platform=linux/amd64,linux/arm64 \
-#     --opt build-arg:SOURCE_DATE_EPOCH=1791504000 \
+#     --opt build-arg:SOURCE_DATE_EPOCH=1796947200 \
 #     --output type=oci,dest=image.tar,rewrite-timestamp=true,$ANNOTATIONS
 # from a context staged with `clearcutt-factory render --context-dir`, where
 # $ANNOTATIONS (comma-separated) records the base for `clearcutt-factory rebase`:
 #   annotation-manifest[linux/amd64].org.opencontainers.image.base.name=cgr.dev/chainguard/static:latest
-#   annotation-manifest[linux/amd64].org.opencontainers.image.base.digest=sha256:a40219f3b0c2719e4e4220310e80a2230a4b95881644292c130e3a8e8287fc6c
+#   annotation-manifest[linux/amd64].org.opencontainers.image.base.digest=sha256:61f512761cd07bf508307609981979bfa7888e3b767166a9f6f5e7f1e609b3e0
 #   annotation-manifest[linux/arm64].org.opencontainers.image.base.name=cgr.dev/chainguard/static:latest
-#   annotation-manifest[linux/arm64].org.opencontainers.image.base.digest=sha256:daed076c904e5dc26f5ff87d77aa4cea8b7ca76e906b561915dafe5b086377dc
+#   annotation-manifest[linux/arm64].org.opencontainers.image.base.digest=sha256:60f546589fc1d7e7261a29c0c759e299e0c0d622dc2aecf811117663da81d5be
 
 ARG TARGETARCH
 
@@ -39,7 +39,7 @@ GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -buildid=" 
 FACTORY_EOF
 
 # ---- app ----
-FROM cgr.dev/chainguard/static:latest@sha256:fe55470f22d3259488d9d3739168d8f04da67755f0b69382bc26eda4a7d3d327
+FROM cgr.dev/chainguard/static:latest@sha256:9616212efb30553fb3426d2ce6dc82ff0c0199b209052683a76401331b654b80
 COPY --link --from=build /out/ /app/
 ENV PORT="8080"
 LABEL "org.opencontainers.image.description"="A tiny HTTP service built on the go stack"
